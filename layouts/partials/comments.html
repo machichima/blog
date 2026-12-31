@@ -1,35 +1,47 @@
-{{ if eq .Site.Params.languageCode "zh-TW" }}
-<script src="https://giscus.app/client.js"
-        data-repo="peterxcli/blog"
-        data-repo-id="R_kgDOOK-xow"
-        data-category="General"
-        data-category-id="DIC_kwDOOK-xo84CoNm6"
-        data-mapping="title"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="zh-TW"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
+{{ $lang := cond (eq .Site.Params.languageCode "zh-TW") "zh-TW" "en" }}
+<script>
+  // Giscus can only follow the OS colour scheme, but this site has its own light/dark switch.
+  // So pick the theme from the <html> "dark" class at load, and tell the iframe again whenever
+  // that class changes.
+  (() => {
+    const theme = () => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+    const config = {
+      repo: "machichima/blog",
+      repoId: "R_kgDOUH43vg",
+      category: "Announcements",
+      categoryId: "DIC_kwDOUH43vs4DO0Tv",
+      mapping: "title",
+      strict: "0",
+      reactionsEnabled: "0",
+      emitMetadata: "0",
+      inputPosition: "bottom",
+      theme: theme(),
+      lang: {{ $lang }},
+      loading: "lazy",
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.crossOrigin = "anonymous";
+    script.async = true;
+    Object.assign(script.dataset, config);
+    document.currentScript.after(script);
+
+    // The iframe loads lazily, so the switch may be flipped before giscus is listening. Only send
+    // once giscus has messaged us (so we know it is loaded), and skip repeats of the same theme.
+    let loaded = false;
+    let sent = config.theme;
+    const sync = () => {
+      if (!loaded || theme() === sent) return;
+      sent = theme();
+      document
+        .querySelector("iframe.giscus-frame")
+        ?.contentWindow.postMessage({ giscus: { setConfig: { theme: sent } } }, "https://giscus.app");
+    };
+    new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ["class"] });
+    window.addEventListener("message", (event) => {
+      if (event.origin !== "https://giscus.app") return;
+      loaded = true;
+      sync();
+    });
+  })();
 </script>
-{{ else }}
-<script src="https://giscus.app/client.js"
-        data-repo="peterxcli/blog"
-        data-repo-id="R_kgDOOK-xow"
-        data-category="General"
-        data-category-id="DIC_kwDOOK-xo84CoNm6"
-        data-mapping="title"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
-</script>
-{{ end }}
