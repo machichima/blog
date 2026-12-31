@@ -6,3 +6,19 @@
 .dark .menuhide > div {
   background-color: rgb(var(--color-neutral-800));
 }
+
+/* Article layout (layouts/_default/single.html).
+   Large screens: the table of contents is a fixed-width column left of the content.
+   Wide screens: the article is a centred 50rem column (about 100 characters a line: wider than
+   Blowfish's 65 so code blocks and screenshots fit, narrower than the full container so prose
+   stays readable) and the table of contents hangs in the page margin to its left.
+   1360px = 50rem article + a 16rem column on each side + page padding. */
+@media (min-width: 1024px) {
+  .article-toc { flex: 0 0 16rem; padding-inline-end: 2rem; }
+  .article-body { flex: 1 1 0; }
+}
+@media (min-width: 1360px) {
+  .article-page { max-width: 50rem; margin-inline: auto; }
+  .article-layout { position: relative; }
+  .article-toc { position: absolute; inset-block: 0; right: 100%; width: 16rem; }
+}

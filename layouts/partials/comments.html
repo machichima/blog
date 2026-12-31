@@ -26,9 +26,22 @@
     Object.assign(script.dataset, config);
     document.currentScript.after(script);
 
-    new MutationObserver(() => {
-      const frame = document.querySelector("iframe.giscus-frame");
-      frame?.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
-    }).observe(document.documentElement, { attributeFilter: ["class"] });
+    // The iframe loads lazily, so the switch may be flipped before giscus is listening. Only send
+    // once giscus has messaged us (so we know it is loaded), and skip repeats of the same theme.
+    let loaded = false;
+    let sent = config.theme;
+    const sync = () => {
+      if (!loaded || theme() === sent) return;
+      sent = theme();
+      document
+        .querySelector("iframe.giscus-frame")
+        ?.contentWindow.postMessage({ giscus: { setConfig: { theme: sent } } }, "https://giscus.app");
+    };
+    new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ["class"] });
+    window.addEventListener("message", (event) => {
+      if (event.origin !== "https://giscus.app") return;
+      loaded = true;
+      sync();
+    });
   })();
 </script>
