@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+  <!-- Placeholder art. Transparent background and translucent layers so it sits on cream or navy. -->
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b819a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#6b819a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="1040" cy="210" r="92" fill="#d9482b"/>
+  <ellipse cx="1040" cy="214" rx="170" ry="46" fill="none" stroke="#8c9db0" stroke-opacity=".55" stroke-width="2" transform="rotate(-14 1040 214)"/>
+  <path fill="url(#fade)" opacity=".5" d="M0 420 L140 330 L260 390 L420 250 L560 370 L700 300 L860 400 L1010 280 L1160 380 L1330 240 L1480 350 L1600 300 V700 H0Z"/>
+  <path fill="url(#fade)" opacity=".75" d="M0 520 L180 430 L330 500 L470 400 L640 510 L820 420 L960 500 L1120 410 L1290 500 L1450 430 L1600 490 V780 H0Z"/>
+  <path fill="url(#fade)" d="M0 610 L210 540 L390 600 L560 530 L760 610 L930 550 L1130 620 L1320 550 L1600 620 V860 H0Z"/>
+</svg>
